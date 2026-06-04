@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Control de Calificaciones</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <section class="encabezado">
+      <div>
+        <h1>Sistema de Control de Calificaciones</h1>
+        <p>Registro y administración académica de estudiantes</p>
+      </div>
+    </section>
+
+    <section class="panel formulario-panel">
+      <h2>Datos del estudiante</h2>
+
+      <form id="formCalificaciones" class="formulario">
+        <div class="campo">
+          <label for="cuenta">Número de cuenta</label>
+          <input type="text" id="cuenta" placeholder="Ej: 20241001001">
+        </div>
+
+        <div class="campo">
+          <label for="nombre">Nombre del estudiante</label>
+          <input type="text" id="nombre" placeholder="Ingrese el nombre completo">
+        </div>
+
+        <div class="campo">
+          <label for="asignatura">Asignatura</label>
+          <input type="text" id="asignatura" placeholder="Ej: Programación I">
+        </div>
+
+        <div class="campo">
+          <label for="parcial1">Nota I Parcial</label>
+          <input type="number" id="parcial1" min="0" max="100" placeholder="0 - 100">
+        </div>
+
+        <div class="campo">
+          <label for="parcial2">Nota II Parcial</label>
+          <input type="number" id="parcial2" min="0" max="100" placeholder="0 - 100">
+        </div>
+
+        <div class="campo">
+          <label for="parcial3">Nota III Parcial</label>
+          <input type="number" id="parcial3" min="0" max="100" placeholder="0 - 100">
+        </div>
+
+        <div class="botones-formulario">
+          <button type="submit" id="btnGuardar" class="btn btn-principal">Agregar registro</button>
+          <button type="button" id="btnLimpiar" class="btn btn-secundario">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="resumen-grid">
+      <article class="tarjeta">
+        <span class="etiqueta">Estudiantes registrados</span>
+        <strong id="contadorEstudiantes">0</strong>
+      </article>
+
+      <article class="tarjeta aprobado">
+        <span class="etiqueta">Aprobados</span>
+        <strong id="totalAprobados">0</strong>
+      </article>
+
+      <article class="tarjeta reprobado">
+        <span class="etiqueta">Reprobados</span>
+        <strong id="totalReprobados">0</strong>
+      </article>
+
+      <article class="tarjeta promedio">
+        <span class="etiqueta">Promedio general</span>
+        <strong id="promedioGeneral">0.00</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="barra-tabla">
+        <h2>Tabla de resultados</h2>
+
+        <div class="busqueda">
+          <label for="buscarNombre">Buscar por nombre</label>
+          <input type="text" id="buscarNombre" placeholder="Escriba un nombre...">
+        </div>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Cuenta</th>
+              <th>Nombre</th>
+              <th>Asignatura</th>
+              <th>Parcial I</th>
+              <th>Parcial II</th>
+              <th>Parcial III</th>
+              <th>Promedio</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCalificaciones">
+            <tr>
+              <td colspan="9" class="sin-datos">No hay registros agregados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
